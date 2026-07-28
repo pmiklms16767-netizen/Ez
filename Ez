@@ -1,0 +1,60 @@
+-- Blox Fruits | Auto Farm Level (Sea 1)
+-- Ready To Use
+pcall(function()
+game.CoreGui.AutoFarmBF:Destroy(
+end)
+local plr = game.Players.LocalPlayer
+local char = plr.Character or plr.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+_G.AutoFarm = false
+function TP(cf)
+TweenService:Create(
+hrp,
+TweenInfo.new(0.3),
+{CFrame = cf}
+):Play()
+end
+-- GUI
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "AutoFarmBF"
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 200, 0, 190)
+frame.Position = UDim2.new(0, 20, 0.5, -60)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.Active = true
+frame.Draggable = true
+local btn = Instance.new("TextButton", frame)
+btn.Size = UDim2.new(1, -20, 0, 50)
+btn.Position = UDim2.new(0, 10, 0, 35)
+btn.Text = "AUTO FARM : OFF"
+btn.BackgroundColor3 = Color3.fromRGB(70,70,70)
+btn.TextColor3 = Color3.new(1,1,1)
+btn.TextScaled = true
+btn.MouseButton1Click:Connect(function()
+_G.AutoFarm = not _G.AutoFarm
+btn.Text = _G.AutoFarm and "AUTO FARM : ON" or "AUTO FARM : OFF"
+end)
+function Attack()
+local tool = plr.Character:FindFirstChildOfClass("Tool")
+if tool then
+tool:Activate()
+end
+end
+-- LOOP FARM
+task.spawn(function()
+while task.wait() do
+if _G.AutoFarm then
+for _, mob in pairs(workspace.Enemies:GetChildren()) do
+if mob:FindFirstChild("Humanoid") and mob.Humanoid.Health > 0 then
+repeat
+TP(mob.HumanoidRootPart.CFrame * CFrame.new(0,0,3))
+Attack()
+task.wait()
+until mob.Humanoid.Health <= 0 or not _G.AutoFarm
+end
+end
+end
+end
+end)
